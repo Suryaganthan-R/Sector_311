@@ -9,7 +9,7 @@ const G = "md:grid md:h-full md:grid-cols-12 md:grid-rows-6";
 
 function Row({ k, v }: { k: string; v: string }) {
   return (
-    <div className="group flex justify-between gap-4 border-b border-white/5 py-2.5 text-sm transition hover:translate-x-1">
+    <div className="group flex flex-1 items-center justify-between gap-4 border-b border-white/5 py-2.5 text-sm transition hover:translate-x-1">
       <span className="text-[var(--sub)] transition group-hover:text-[var(--mauve)]">{k}</span>
       <span className="mono text-right">{v}</span>
     </div>
@@ -52,9 +52,9 @@ function System() {
         {distro.specs.map(([k, v]) => <Row key={k} k={k} v={v} />)}
       </Win>
       <Win title="userspace/" i={1} accent="var(--blue)" className="md:col-span-6 md:row-span-6">
-        <div className="space-y-3 pt-1">
+        <div className="flex flex-1 flex-col gap-3 pt-1">
           {distro.userspace.map(([n, d]) => (
-            <div key={n} className="group rounded-xl bg-white/[.04] p-4 transition hover:-translate-y-1 hover:bg-white/[.09]">
+            <div key={n} className="group flex flex-1 flex-col justify-center rounded-xl bg-white/[.04] p-4 transition hover:-translate-y-1 hover:bg-white/[.09]">
               <p className="mono font-semibold text-[var(--blue)] transition group-hover:text-[var(--teal)]">{n}</p>
               <p className="text-sm text-[var(--sub)]">{d}</p>
             </div>
@@ -76,7 +76,7 @@ function Boot() {
   return (
     <div className={`${G} flex flex-col gap-3`}>
       <Win title="boot.pipeline" i={0} accent="var(--teal)" className="md:col-span-6 md:row-span-6">
-        <ol className="relative mt-2 space-y-2 pl-6">
+        <ol className="relative mt-2 flex flex-1 flex-col justify-around pl-6">
           <span className="absolute bottom-3 left-[9px] top-3 w-px bg-gradient-to-b from-[var(--mauve)] to-[var(--teal)]" />
           {distro.boot.map(([t, d], i) => (
             <li key={t} className="group relative rounded-xl p-3 transition hover:translate-x-2 hover:bg-white/[.06]">
@@ -90,7 +90,7 @@ function Boot() {
         <p className="mt-3 text-xs text-[var(--sub)]">Session changes are lost on reboot unless persistence is configured.</p>
       </Win>
       <Win title="filesystem" i={1} accent="var(--peach)" className="md:col-span-6 md:row-span-6">
-        <div className="flex flex-wrap gap-2 pt-1">
+        <div className="flex flex-wrap content-start gap-2 pt-1">
           {distro.dirs.map((d) => (
             <button key={d} onClick={() => setDir(d)}
               className={`chip mono !px-3 !py-1.5 active:scale-90 ${dir === d ? "!bg-[var(--mauve)] !text-[#11111b]" : ""}`}>{d}</button>
@@ -107,9 +107,9 @@ function Roadmap() {
   return (
     <div className={`${G} flex flex-col gap-3`}>
       <Win title="roadmap.md" i={0} accent="var(--pink)" className="md:col-span-7 md:row-span-6">
-        <div className="space-y-3 pt-1">
+        <div className="flex flex-1 flex-col gap-3 pt-1">
           {distro.roadmap.map((r, i) => (
-            <div key={i} className="flex items-center gap-4 rounded-xl bg-white/[.04] p-4 transition hover:translate-x-2 hover:bg-white/[.09]">
+            <div key={i} className="flex flex-1 items-center gap-4 rounded-xl bg-white/[.04] p-4 transition hover:translate-x-2 hover:bg-white/[.09]">
               <span className={`mono grid h-7 w-7 place-items-center rounded-lg text-xs font-bold ${r.done ? "bg-[var(--green)] text-[#11111b]" : "bg-white/10 text-[var(--peach)]"}`}>{r.done ? "✓" : i}</span>
               <span className="text-sm">{r.d}</span>
             </div>
@@ -118,7 +118,7 @@ function Roadmap() {
       </Win>
       <Win title="hyprland.preview" i={1} accent="var(--blue)" className="md:col-span-5 md:row-span-6">
         <p className="mb-3 text-sm text-[var(--sub)]">Coming: a Wayland desktop with Hyprland.</p>
-        <div className="flex h-48 gap-2 md:h-[70%]">
+        <div className="flex h-48 gap-2 md:h-auto md:flex-1">
           <div className="tile rounded-lg bg-[var(--mauve)]/40" />
           <div className="flex flex-1 flex-col gap-2">
             <div className="tile rounded-lg bg-[var(--blue)]/40" style={{ animationDelay: "-2s" }} />
@@ -142,9 +142,9 @@ function Get() {
       </Win>
       <Win title="⚠ read-first.txt" i={1} accent="var(--yellow)" className="md:col-span-5 md:row-span-6">
         <p className="mb-3 font-semibold text-[var(--yellow)]">Development build</p>
-        <ul className="space-y-3 text-sm">
+        <ul className="flex flex-1 flex-col gap-3 text-sm">
           {["Test inside VirtualBox only.", "USB boot is experimental — do not flash to a USB drive.", "Do not run on physical hardware."].map((t) => (
-            <li key={t} className="flex gap-3 rounded-xl bg-[var(--yellow)]/10 p-3 transition hover:translate-x-1"><span>⚠</span>{t}</li>
+            <li key={t} className="flex flex-1 items-center gap-3 rounded-xl bg-[var(--yellow)]/10 p-3 transition hover:translate-x-1"><span>⚠</span>{t}</li>
           ))}
         </ul>
       </Win>

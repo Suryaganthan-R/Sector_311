@@ -8,9 +8,9 @@ import { Launcher, type Item } from "@/components/Launcher";
 import { Workspace } from "@/components/Workspaces";
 
 const slide = {
-  in: (d: number) => ({ opacity: 0, x: 80 * d, filter: "blur(8px)" }),
-  mid: { opacity: 1, x: 0, filter: "blur(0px)" },
-  out: (d: number) => ({ opacity: 0, x: -80 * d, filter: "blur(8px)" }),
+  in: (d: number) => ({ opacity: 0, x: 80 * d }),
+  mid: { opacity: 1, x: 0 },
+  out: (d: number) => ({ opacity: 0, x: -80 * d }),
 };
 const NAMES = ["home", "system", "boot", "roadmap", "get"];
 

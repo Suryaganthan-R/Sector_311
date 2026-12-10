@@ -12,7 +12,6 @@ export function Win({ title, children, className = "", i = 0, accent = "var(--ma
   if (!open) return null;
   return (
     <motion.div
-      layout
       drag dragControls={drag} dragListener={false} dragSnapToOrigin dragElastic={0.25}
       initial={{ opacity: 0, scale: 0.85, y: 30 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -27,7 +26,7 @@ export function Win({ title, children, className = "", i = 0, accent = "var(--ma
         <button aria-label="maximize" className="dot bg-[var(--green)]" onPointerDown={(e) => e.stopPropagation()} onClick={() => setMax((m) => !m)} />
         <span className="mono ml-2 truncate" style={{ color: accent }}>{title}</span>
       </div>
-      <div className="min-h-0 flex-1 overflow-auto px-5 pb-5">{children}</div>
+      <div className="flex min-h-0 flex-1 flex-col overflow-auto px-5 pb-5">{children}</div>
     </motion.div>
   );
 }
