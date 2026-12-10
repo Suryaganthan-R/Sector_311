@@ -3,166 +3,94 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { distro } from "@/config/distribution";
-import { Boot } from "@/components/Boot";
 import { Fx } from "@/components/Fx";
-import { Nav, SECTIONS } from "@/components/Nav";
-import { Terminal } from "@/components/Terminal";
-import { Card, Scramble, Section } from "@/components/ui";
+import { Launcher, type Item } from "@/components/Launcher";
+import { Workspace } from "@/components/Workspaces";
 
-const LOGO = `███████╗███████╗ ██████╗████████╗ ██████╗ ██████╗     ██████╗  ██╗ ██╗
-██╔════╝██╔════╝██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗    ╚════██╗███║███║
-███████╗█████╗  ██║        ██║   ██║   ██║██████╔╝     █████╔╝╚██║╚██║
-╚════██║██╔══╝  ██║        ██║   ██║   ██║██╔══██╗     ╚═══██╗ ██║ ██║
-███████║███████╗╚██████╗   ██║   ╚██████╔╝██║  ██║    ██████╔╝ ██║ ██║
-╚══════╝╚══════╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝    ╚═════╝  ╚═╝ ╚═╝`;
+const slide = {
+  in: (d: number) => ({ opacity: 0, x: 80 * d, filter: "blur(8px)" }),
+  mid: { opacity: 1, x: 0, filter: "blur(0px)" },
+  out: (d: number) => ({ opacity: 0, x: -80 * d, filter: "blur(8px)" }),
+};
+const NAMES = ["home", "system", "boot", "roadmap", "get"];
 
-export default function Home() {
-  const [booting, setBooting] = useState(true);
-  const [help, setHelp] = useState(false);
-  const [dir, setDir] = useState<string | null>(null);
-  const done = useCallback(() => { sessionStorage.setItem("booted", "1"); setBooting(false); }, []);
+export default function Page() {
+  const [ws, setWs] = useState(0);
+  const [dir, setDir] = useState(1);
+  const [launch, setLaunch] = useState(false);
+  const [up, setUp] = useState(0);
+  const [ram, setRam] = useState(42);
+
+  const go = useCallback((n: number) => {
+    setWs((cur) => { const t = Math.max(0, Math.min(4, n)); setDir(t >= cur ? 1 : -1); return t; });
+  }, []);
 
   useEffect(() => {
-    if (sessionStorage.getItem("booted")) queueMicrotask(() => setBooting(false));
+    const t = setInterval(() => { setUp((u) => u + 1); setRam(38 + Math.round(Math.random() * 14)); }, 1000);
+    return () => clearInterval(t);
   }, []);
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (t.tagName === "INPUT" || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.key === "?") setHelp((h) => !h);
-      else if (e.key === "Escape") setHelp(false);
-      else if (e.key === "/") { e.preventDefault(); document.getElementById("top")?.scrollIntoView({ behavior: "smooth" }); setTimeout(() => dispatchEvent(new Event("focus-terminal")), 400); }
-      else if (e.key === "j") scrollBy({ top: 240, behavior: "smooth" });
-      else if (e.key === "k") scrollBy({ top: -240, behavior: "smooth" });
-      else if (e.key === "g") scrollTo({ top: 0, behavior: "smooth" });
-      else if (e.key === "G") scrollTo({ top: 1e6, behavior: "smooth" });
-      else if (/^[1-6]$/.test(e.key)) document.getElementById(SECTIONS[+e.key - 1][0])?.scrollIntoView({ behavior: "smooth" });
+      if ((e.target as HTMLElement).tagName === "INPUT" || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (/^[1-5]$/.test(e.key)) go(+e.key - 1);
+      else if (e.key === "ArrowRight" || e.key === "l") go(ws + 1);
+      else if (e.key === "ArrowLeft" || e.key === "h") go(ws - 1);
+      else if (e.key === "/" || e.key === " ") { e.preventDefault(); setLaunch(true); }
+      else if (e.key === "t") { go(0); setTimeout(() => dispatchEvent(new Event("focus-terminal")), 500); }
     };
     addEventListener("keydown", k);
     return () => removeEventListener("keydown", k);
-  }, []);
+  }, [go, ws]);
+
+  const items: Item[] = [
+    ...NAMES.map((n, i) => ({ label: `Workspace ${i + 1}: ${n}`, hint: String(i + 1), run: () => go(i) })),
+    { label: "Open terminal", hint: "t", run: () => { go(0); setTimeout(() => dispatchEvent(new Event("focus-terminal")), 500); } },
+    { label: "Download ISO v1.0", hint: "drive", run: () => window.open(distro.downloadUrl, "_blank", "noopener") },
+  ];
+  const mm = String(Math.floor(up / 60)).padStart(2, "0"), ss = String(up % 60).padStart(2, "0");
 
   return (
     <>
       <Fx />
-      <AnimatePresence>{booting && <Boot onDone={done} />}</AnimatePresence>
-      <Nav />
+      <header className="mono fixed inset-x-3 top-3 z-50 flex h-10 items-center justify-between rounded-xl border border-white/10 bg-[#14141f]/80 px-3 text-xs backdrop-blur-xl">
+        <div className="flex items-center gap-1">
+          <span className="grad mr-2 font-bold">311</span>
+          {NAMES.map((n, i) => (
+            <button key={n} onClick={() => go(i)} aria-label={`workspace ${i + 1} ${n}`}
+              className="relative grid h-7 min-w-7 place-items-center rounded-lg px-2 transition hover:bg-white/10 active:scale-90">
+              {ws === i && <motion.span layoutId="pill" className="absolute inset-0 rounded-lg bg-[var(--mauve)]" transition={{ type: "spring", stiffness: 420, damping: 30 }} />}
+              <motion.span key={ws === i ? "a" : "b"} initial={ws === i ? { scale: 1.5 } : false} animate={{ scale: 1 }}
+                className={`relative ${ws === i ? "font-bold text-[#11111b]" : "text-[var(--sub)]"}`}>
+                {i + 1}<span className="hidden sm:inline"> {n}</span>
+              </motion.span>
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-3 text-[var(--sub)]">
+          <button onClick={() => setLaunch(true)} className="hidden rounded-lg bg-white/5 px-2 py-1 transition hover:bg-white/10 active:scale-90 sm:block">/ launcher</button>
+          <span className="hidden items-center gap-2 sm:flex">RAM
+            <span className="h-1.5 w-16 overflow-hidden rounded bg-white/10"><motion.span className="block h-full bg-[var(--teal)]" animate={{ width: `${ram}%` }} /></span>
+          </span>
+          <span>up {mm}:{ss}</span>
+        </div>
+      </header>
 
-      <main>
-        <section id="top" className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col justify-center gap-8 px-5 pb-16 pt-24">
-          <motion.pre
-            initial={{ opacity: 0, y: -20 }} animate={{ opacity: booting ? 0 : 1, y: 0 }} transition={{ duration: 0.8 }}
-            className="glitch glow hidden overflow-hidden text-[7px] leading-[1.1] text-[var(--g)] sm:block md:text-[10px]" data-t={LOGO}
-          >{LOGO}</motion.pre>
-          <h1 className="glitch glow text-4xl font-bold text-[var(--g)] sm:hidden" data-t="SECTOR #311">SECTOR #311</h1>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: booting ? 0 : 1 }} transition={{ delay: 0.4 }} className="space-y-6">
-            <p className="max-w-xl text-lg text-[var(--fg)]">
-              A minimal Linux built from scratch. Boots to a TTY, runs entirely in RAM.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a href="#download" className="btn"><span>$ ./download --iso v1.0</span></a>
-              <a href="#boot" className="btn alt"><span>how it boots →</span></a>
-            </div>
+      <main className="relative z-10 h-full overflow-y-auto px-3 pb-3 pt-16 md:overflow-hidden">
+        <AnimatePresence mode="wait" custom={dir}>
+          <motion.div key={ws} className="h-full"
+            custom={dir} variants={slide} initial="in" animate="mid" exit="out"
+            transition={{ duration: 0.28 }}>
+            <Workspace n={ws} go={go} />
           </motion.div>
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: booting ? 0 : 1, y: 0 }} transition={{ delay: 0.6 }}>
-            <Terminal />
-          </motion.div>
-        </section>
-
-        <Section id="system" cmd="neofetch" title="System">
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
-            {distro.specs.map(([k, v]) => (
-              <Card key={k} className="p-4">
-                <p className="text-xs uppercase tracking-widest text-[var(--dim)]">{k}</p>
-                <p className="mt-1 font-bold text-[var(--g)]">{v}</p>
-              </Card>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="boot" cmd="systemd-analyze" title="Boot flow">
-          <ol className="relative space-y-3 border-l border-[var(--g)]/40 pl-6">
-            {distro.boot.map(([t, d], i) => (
-              <motion.li key={t} initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12 }}
-                className="group relative border border-transparent p-3 transition hover:translate-x-2 hover:border-[var(--g)]/50 hover:bg-[var(--g)]/5">
-                <span className="absolute -left-[31px] top-5 h-2.5 w-2.5 bg-[var(--g)] shadow-[0_0_10px_var(--g)] transition group-hover:scale-150" />
-                <span className="font-bold text-[var(--g)]">{t}</span>
-                <span className="text-[var(--dim)]"> — {d}</span>
-              </motion.li>
-            ))}
-          </ol>
-          <p className="mt-6 text-sm text-[var(--dim)]">Changes are lost on reboot unless persistence is configured.</p>
-        </Section>
-
-        <Section id="userspace" cmd="ls /usr/bin" title="Userspace">
-          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-5">
-            {distro.userspace.map(([n, d]) => (
-              <Card key={n} className="p-5">
-                <p className="text-xl font-bold text-[var(--g)]">{n}</p>
-                <p className="mt-2 text-sm text-[var(--dim)]">{d}</p>
-              </Card>
-            ))}
-          </div>
-          <p className="mt-6 text-sm text-[var(--dim)]">Intentionally minimal. More utilities in later builds.</p>
-        </Section>
-
-        <Section id="filesystem" cmd="ls /" title="Filesystem">
-          <div className="flex flex-wrap gap-2">
-            {distro.dirs.map((d) => (
-              <button key={d} onClick={() => setDir(d)}
-                className={`border px-3 py-2 text-sm transition hover:-translate-y-1 hover:border-[var(--g)] hover:text-[var(--g)] active:scale-90 ${dir === d ? "border-[var(--g)] bg-[var(--g)] text-black hover:text-black" : "border-[var(--line)]"}`}>
-                {d}
-              </button>
-            ))}
-          </div>
-          <p className="mt-5 h-6 text-[var(--a)]">{dir && <>$ cd {dir} <span className="text-[var(--dim)]">{["/proc", "/sys", "/dev", "/run"].includes(dir) ? "# kernel runtime filesystem, initialised at boot" : ""}</span></>}</p>
-        </Section>
-
-        <Section id="roadmap" cmd="git log --next" title="Roadmap">
-          <div className="space-y-3">
-            {distro.roadmap.map((r, i) => (
-              <Card key={i} className="flex items-center gap-4 p-4">
-                <span className={`w-12 text-sm font-bold ${r.done ? "text-[var(--g)]" : "text-[var(--a)]"}`}>{r.done ? "[x]" : "[ ]"} {r.t}</span>
-                <span>{r.d}</span>
-              </Card>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="download" cmd="wget sector311-v1.0.iso" title="Download">
-          <div className="border border-[var(--a)]/60 bg-[var(--a)]/5 p-5 text-sm">
-            <p className="font-bold text-[var(--a)]">⚠ DEVELOPMENT BUILD</p>
-            <ul className="mt-2 space-y-1 text-[var(--fg)]/90">
-              <li>• Test inside <b>VirtualBox</b> only.</li>
-              <li>• USB boot is experimental — do <b>not</b> flash to a USB drive.</li>
-              <li>• Do <b>not</b> run on physical hardware.</li>
-            </ul>
-          </div>
-          <div className="mt-8 flex flex-wrap items-center gap-5">
-            <a href={distro.downloadUrl} target="_blank" rel="noopener noreferrer" className="btn text-lg"><span>↓ SECTOR #311 ISO v1.0</span></a>
-            <span className="text-sm text-[var(--dim)]">995 MB · UEFI + BIOS · Google Drive</span>
-          </div>
-        </Section>
+        </AnimatePresence>
       </main>
 
-      <footer className="relative z-10 border-t border-[var(--line)] px-5 py-8 text-center text-xs text-[var(--dim)]">
-        <Scramble text="SECTOR #311 — built from scratch" /> · Dept. of CSE (Cybersecurity), Sri Eshwar College of Engineering
+      <footer className="mono pointer-events-none fixed bottom-3 right-4 z-40 hidden text-[11px] text-[var(--sub)] md:block">
+        Dept. of CSE (Cybersecurity) · Sri Eshwar College of Engineering
       </footer>
 
-      <AnimatePresence>
-        {help && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setHelp(false)}
-            className="fixed inset-0 z-[97] flex items-center justify-center bg-black/80 p-5">
-            <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9 }} className="w-full max-w-sm border border-[var(--g)] bg-black p-6 text-sm shadow-[0_0_40px_rgba(57,255,136,.3)]">
-              <p className="mb-3 font-bold text-[var(--g)]">keybindings</p>
-              {[["1–6", "jump to section"], ["j / k", "scroll down / up"], ["g / G", "top / bottom"], ["/", "focus terminal"], ["?", "toggle this help"], ["Esc", "close"]].map(([k, d]) => (
-                <p key={k} className="flex justify-between py-0.5"><kbd className="text-[var(--a)]">{k}</kbd><span className="text-[var(--dim)]">{d}</span></p>
-              ))}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <AnimatePresence>{launch && <Launcher items={items} onClose={() => setLaunch(false)} />}</AnimatePresence>
     </>
   );
 }
