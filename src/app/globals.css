@@ -1,23 +1,14 @@
 @import "tailwindcss";
 
-@theme inline {
-  --color-bg-primary: #080A09;
-  --color-bg-secondary: #101411;
-  --color-accent-primary: #B7FF36;
-  --color-accent-secondary: #7FAF27;
-  --color-text-primary: #F0F2EA;
-  --color-text-muted: #92998F;
-  --color-border: #272E27;
-  --color-warning: #FF453A;
-
-  --font-display: "Space Grotesk", sans-serif;
-  --font-sans: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-
-  --animate-scanline: scanline 8s linear infinite;
-  --animate-grid-pulse: grid-pulse 4s ease-in-out infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-pulse-glow: pulse-glow 3s ease-in-out infinite;
+:root {
+  --bg-primary: #080A09;
+  --bg-secondary: #101411;
+  --accent-primary: #B7FF36;
+  --accent-secondary: #7FAF27;
+  --text-primary: #F0F2EA;
+  --text-muted: #92998F;
+  --border: #272E27;
+  --warning: #FF453A;
 }
 
 @keyframes scanline {
@@ -41,13 +32,8 @@
 }
 
 @layer base {
-  :root {
-    --background: #080A09;
-    --foreground: #F0F2EA;
-  }
-
   * {
-    border-color: #272E27;
+    border-color: var(--border);
   }
 
   html {
@@ -67,8 +53,8 @@
 }
 
 body {
-  background: var(--color-bg-primary);
-  color: var(--color-text-primary);
+  background: var(--bg-primary);
+  color: var(--text-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
 }
