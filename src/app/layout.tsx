@@ -1,51 +1,25 @@
-import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-display",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
+const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: "SECTOR #311 — Custom Linux Operating System",
-  description: "A custom Linux operating system built from scratch using Linux From Scratch. Minimal by design. Engineered through experimentation.",
-  keywords: ["Linux", "Linux From Scratch", "custom OS", "cybersecurity", "operating system", "SECTOR #311"],
-  authors: [{ name: "Department of CSE (Cybersecurity), Sri Eshwar College of Engineering" }],
+  title: "SECTOR #311 — Linux From Scratch",
+  description:
+    "SECTOR #311 is a minimal custom Linux OS built from scratch (LFS). SquashFS + initramfs live ISO, runs entirely in RAM, boots to a TTY.",
   openGraph: {
-    title: "SECTOR #311 — Custom Linux Operating System",
-    description: "A custom Linux operating system built from scratch using Linux From Scratch.",
+    title: "SECTOR #311 — Linux From Scratch",
+    description: "Minimal custom Linux. Boots to a TTY. Runs in RAM.",
     type: "website",
   },
 };
+export const viewport: Viewport = { themeColor: "#050806" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
-      <body className="min-h-full flex flex-col" style={{
-        backgroundColor: "var(--bg-primary)",
-        color: "var(--text-primary)",
-        fontFamily: "var(--font-sans)"
-      }}>
-        {children}
-      </body>
+    <html lang="en" className={`${mono.variable} fx`}>
+      <body className="scan">{children}</body>
     </html>
   );
 }
