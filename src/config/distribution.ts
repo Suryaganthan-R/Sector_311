@@ -33,11 +33,4 @@ export const distro = {
     "/", "/bin", "/sbin", "/lib", "/lib64", "/usr", "/etc", "/var", "/home", "/root",
     "/dev", "/proc", "/sys", "/run", "/tmp", "/boot", "/mnt", "/media", "/opt",
   ],
-  roadmap: [
-    { t: "v1.0", d: "Minimal TTY live system on LFS", done: true },
-    { t: "next", d: "Wayland ecosystem + Hyprland compositor", done: false },
-    { t: "next", d: "Graphical utilities & desktop functionality", done: false },
-    { t: "next", d: "Installation scripts & wider deployment", done: false },
-    { t: "next", d: "Optimisation, testing, new features", done: false },
-  ],
 } as const;

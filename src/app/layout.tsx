@@ -7,7 +7,7 @@ const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], displ
 
 export const metadata: Metadata = {
   title: "SECTOR #311 — Linux From Scratch",
-  description: "SECTOR #311: a minimal custom Linux built from scratch. SquashFS + initramfs live ISO, runs in RAM, boots to a TTY. Hyprland desktop planned.",
+  description: "SECTOR #311: a minimal custom Linux built from scratch. SquashFS + initramfs live ISO, runs in RAM, boots to a TTY.",
   openGraph: { title: "SECTOR #311", description: "A Linux distro built from scratch.", type: "website" },
 };
 export const viewport: Viewport = { themeColor: "#0e0e17" };

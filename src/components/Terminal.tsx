@@ -18,14 +18,13 @@ const NEOFETCH = `      ___        root@sector311
 
 const dirs = distro.dirs.slice(1).map((d) => d.slice(1)).join("  ");
 const CMDS: Record<string, string> = {
-  help: "neofetch  uname -a  cat /etc/os-release  ls /  roadmap  safety  clear",
+  help: "neofetch  uname -a  cat /etc/os-release  ls /  safety  clear",
   neofetch: NEOFETCH,
   "uname -a": "Linux sector311 x86_64 GNU/Linux",
   "cat /etc/os-release": 'NAME="SECTOR #311"\nVERSION="1.0"\nID=sector311',
   "ls /": dirs,
   ls: dirs,
   whoami: "root",
-  roadmap: distro.roadmap.map((r) => `[${r.done ? "x" : " "}] ${r.d}`).join("\n"),
   safety: "VirtualBox only. Never flash to USB or run on real hardware.",
 };
 
@@ -78,7 +77,7 @@ export function Terminal() {
       </div>
       <div ref={end} />
       <div className="mt-3 flex flex-wrap gap-2">
-        {["neofetch", "ls /", "roadmap", "help"].map((c) => (
+        {["neofetch", "ls /", "uname -a", "help"].map((c) => (
           <button key={c} className="chip" onClick={() => { run(c); inp.current?.focus(); }}>{c}</button>
         ))}
       </div>

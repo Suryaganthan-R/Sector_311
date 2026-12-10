@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { distro } from "@/config/distribution";
 import { Fx } from "@/components/Fx";
 import { Launcher, type Item } from "@/components/Launcher";
+import { Scramble } from "@/components/ui";
 import { Workspace } from "@/components/Workspaces";
 
 const slide = {
@@ -12,17 +13,25 @@ const slide = {
   mid: { opacity: 1, x: 0 },
   out: (d: number) => ({ opacity: 0, x: -80 * d }),
 };
-const NAMES = ["home", "system", "boot", "roadmap", "get"];
+const NAMES = ["home", "system", "boot", "get"];
 
 export default function Page() {
   const [ws, setWs] = useState(0);
   const [dir, setDir] = useState(1);
   const [launch, setLaunch] = useState(false);
   const [up, setUp] = useState(0);
+  const [intro, setIntro] = useState(true);
   const [ram, setRam] = useState(42);
 
   const go = useCallback((n: number) => {
-    setWs((cur) => { const t = Math.max(0, Math.min(4, n)); setDir(t >= cur ? 1 : -1); return t; });
+    setWs((cur) => { const t = Math.max(0, Math.min(3, n)); setDir(t >= cur ? 1 : -1); return t; });
+  }, []);
+
+  useEffect(() => {
+    const t = setTimeout(() => setIntro(false), 1900);
+    const skip = () => setIntro(false);
+    addEventListener("keydown", skip); addEventListener("pointerdown", skip);
+    return () => { clearTimeout(t); removeEventListener("keydown", skip); removeEventListener("pointerdown", skip); };
   }, []);
 
   useEffect(() => {
@@ -33,7 +42,7 @@ export default function Page() {
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).tagName === "INPUT" || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (/^[1-5]$/.test(e.key)) go(+e.key - 1);
+      if (/^[1-4]$/.test(e.key)) go(+e.key - 1);
       else if (e.key === "ArrowRight" || e.key === "l") go(ws + 1);
       else if (e.key === "ArrowLeft" || e.key === "h") go(ws - 1);
       else if (e.key === "/" || e.key === " ") { e.preventDefault(); setLaunch(true); }
@@ -76,7 +85,7 @@ export default function Page() {
         </div>
       </header>
 
-      <main className="relative z-10 h-full overflow-y-auto px-3 pb-3 pt-16 md:overflow-hidden">
+      <main className="relative z-10 h-full overflow-y-auto px-3 pb-14 pt-16 md:overflow-hidden">
         <AnimatePresence mode="wait" custom={dir}>
           <motion.div key={ws} className="h-full"
             custom={dir} variants={slide} initial="in" animate="mid" exit="out"
@@ -86,10 +95,30 @@ export default function Page() {
         </AnimatePresence>
       </main>
 
-      <footer className="mono pointer-events-none fixed bottom-3 right-4 z-40 hidden text-[11px] text-[var(--sub)] md:block">
-        Dept. of CSE (Cybersecurity) · Sri Eshwar College of Engineering
-      </footer>
+      <div className="mono fixed inset-x-3 bottom-3 z-40 h-8 overflow-hidden rounded-lg border border-white/10 bg-[#14141f]/80 text-[11px] text-[var(--sub)] backdrop-blur-xl">
+        <div className="marquee h-full items-center">
+          {[0, 1].map((k) => (
+            <span key={k} className="flex shrink-0 items-center gap-6 pr-6">
+              {["LINUX FROM SCRATCH", "SQUASHFS", "INITRAMFS", "RUNS IN RAM", "UEFI + BIOS", "BASH", "SYSTEMD", "DEPT. OF CSE (CYBERSECURITY)", "SRI ESHWAR COLLEGE OF ENGINEERING"].map((t) => (
+                <span key={t} className="whitespace-nowrap"><span className="mr-6 text-[var(--mauve)]">✦</span>{t}</span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
 
+      <AnimatePresence>{intro && (
+        <motion.div key="intro" className="fixed inset-0 z-[98] grid place-items-center bg-[#0e0e17]"
+          exit={{ clipPath: "circle(0% at 50% 50%)" }} initial={{ clipPath: "circle(150% at 50% 50%)" }} transition={{ duration: 0.7, ease: "easeInOut" }}>
+          <div className="text-center">
+            <h1 className="grad mono text-5xl font-extrabold sm:text-7xl"><Scramble auto text="SECTOR #311" /></h1>
+            <div className="mx-auto mt-6 h-1 w-64 overflow-hidden rounded bg-white/10">
+              <motion.div className="h-full bg-gradient-to-r from-[var(--mauve)] to-[var(--teal)]" initial={{ width: 0 }} animate={{ width: "100%" }} transition={{ duration: 1.6, ease: "easeInOut" }} />
+            </div>
+            <p className="mono mt-4 text-xs text-[var(--sub)]">booting… press any key to skip</p>
+          </div>
+        </motion.div>
+      )}</AnimatePresence>
       <AnimatePresence>{launch && <Launcher items={items} onClose={() => setLaunch(false)} />}</AnimatePresence>
     </>
   );

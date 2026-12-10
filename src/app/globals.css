@@ -83,3 +83,25 @@ body { font-family: var(--font-ui), system-ui, sans-serif; }
 @keyframes tiles { 0%,100% { flex: 1; } 50% { flex: 2.2; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+.glitch { position: relative; display: inline-block; }
+.glitch::before, .glitch::after { content: attr(data-t); position: absolute; left: 0; top: 0; width: 100%; opacity: 0; pointer-events: none; -webkit-text-fill-color: initial; }
+.glitch::before { color: #ff4d8d; }
+.glitch::after { color: #22d3ee; }
+.glitch:hover::before { opacity: .85; animation: gl 0.4s steps(2) infinite; }
+.glitch:hover::after { opacity: .85; animation: gl 0.4s steps(2) infinite reverse; }
+@keyframes gl { 0% { transform: translate(0,0); clip-path: inset(0 0 65% 0); } 50% { transform: translate(-5px,2px); clip-path: inset(40% 0 25% 0); } 100% { transform: translate(5px,-2px); clip-path: inset(75% 0 0 0); } }
+
+.bob { animation: bob 3.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+.marquee { display: flex; width: max-content; animation: mq 28s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes mq { to { transform: translateX(-50%); } }
+.hazard { background: repeating-linear-gradient(-45deg, rgba(249,226,175,.18) 0 12px, transparent 12px 24px); background-size: 34px 34px; animation: haz 1.2s linear infinite; }
+@keyframes haz { to { background-position: 34px 0; } }
+.pulse-ring { position: relative; }
+.pulse-ring::before { content: ""; position: absolute; inset: 0; border-radius: 12px; border: 2px solid var(--mauve); animation: ring 1.8s ease-out infinite; pointer-events: none; }
+@keyframes ring { to { transform: scale(1.35, 1.8); opacity: 0; } }
+.packet { position: absolute; left: 6px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 4px var(--teal); animation: pk 3.2s ease-in-out infinite; }
+@keyframes pk { from { top: 8px; } to { top: calc(100% - 16px); } }
+.shine { background-size: 200% 100%; animation: flow 3s linear infinite; }
