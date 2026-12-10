@@ -105,3 +105,33 @@ body { font-family: var(--font-ui), system-ui, sans-serif; }
 .packet { position: absolute; left: 6px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 4px var(--teal); animation: pk 3.2s ease-in-out infinite; }
 @keyframes pk { from { top: 8px; } to { top: calc(100% - 16px); } }
 .shine { background-size: 200% 100%; animation: flow 3s linear infinite; }
+
+/* 3D logo */
+.l3-halo { position: absolute; inset: 8% 4%; border-radius: 50%; background: radial-gradient(circle, rgba(70,255,60,.35), transparent 65%); filter: blur(28px); animation: l3pulse 3s ease-in-out infinite; }
+.l3-ring { position: absolute; left: 50%; top: 38%; border-radius: 50%; border: 2px solid rgba(90,255,70,.65); box-shadow: 0 0 18px rgba(90,255,70,.6), inset 0 0 18px rgba(90,255,70,.3); transform-style: preserve-3d; }
+.l3-ring.r1 { width: 74%; aspect-ratio: 1; margin: -37% 0 0 -37%; animation: l3spin 9s linear infinite; }
+.l3-ring.r2 { width: 92%; aspect-ratio: 1; margin: -46% 0 0 -46%; border-style: dashed; border-color: rgba(148,226,213,.5); box-shadow: none; animation: l3spin 16s linear infinite reverse; }
+.l3-ring.r3 { width: 58%; aspect-ratio: 1; margin: -29% 0 0 -29%; border-width: 1px; animation: l3spin2 6s linear infinite; }
+@keyframes l3spin { from { transform: rotateX(68deg) rotateZ(0); } to { transform: rotateX(68deg) rotateZ(360deg); } }
+@keyframes l3spin2 { from { transform: rotateY(70deg) rotateZ(0); } to { transform: rotateY(70deg) rotateZ(360deg); } }
+@keyframes l3pulse { 50% { opacity: .55; transform: scale(1.08); } }
+.l3-spark { position: absolute; bottom: 8%; width: 4px; height: 4px; border-radius: 50%; background: #8dff6a; box-shadow: 0 0 8px #8dff6a; opacity: 0; animation: l3rise 4s ease-in infinite; }
+@keyframes l3rise { 0% { opacity: 0; transform: translateY(0) scale(1); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-340px) scale(.3); } }
+.l3-float { position: relative; animation: l3bob 4.5s ease-in-out infinite; }
+@keyframes l3bob { 50% { transform: translateY(-12px) rotate(.8deg); } }
+.l3-img { filter: drop-shadow(0 0 24px rgba(80,255,60,.45)); transition: filter .3s; }
+.logo3d:hover .l3-img { filter: drop-shadow(0 0 40px rgba(120,255,90,.9)) saturate(1.25) brightness(1.1); }
+.l3-glare { position: absolute; inset: 0; mix-blend-mode: soft-light; pointer-events: none; opacity: .8;
+  -webkit-mask-image: url(/hero.png); mask-image: url(/hero.png); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; }
+.l3-scan { position: absolute; left: 0; right: 0; height: 18%; top: 0; background: linear-gradient(transparent, rgba(120,255,100,.22), transparent); pointer-events: none; animation: l3scan 3.8s linear infinite;
+  -webkit-mask-image: url(/hero.png); mask-image: url(/hero.png); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; }
+@keyframes l3scan { from { top: -18%; } to { top: 100%; } }
+.l3-br { position: absolute; width: 28px; height: 28px; border: 2px solid #7dff5e; filter: drop-shadow(0 0 6px #7dff5e); animation: l3br 2.4s ease-in-out infinite; }
+.l3-br.tl { left: 0; top: 0; border-right: 0; border-bottom: 0; } .l3-br.tr { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.l3-br.bl { left: 0; bottom: 0; border-right: 0; border-top: 0; } .l3-br.brr { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+@keyframes l3br { 50% { transform: scale(.82); opacity: .6; } }
+.l3-shadow { position: absolute; left: 20%; right: 20%; bottom: -4%; height: 18px; border-radius: 50%; background: radial-gradient(rgba(90,255,70,.45), transparent 70%); filter: blur(6px); animation: l3sh 4.5s ease-in-out infinite; }
+@keyframes l3sh { 50% { transform: scaleX(.8); opacity: .5; } }
+.logo-mini { transition: transform .5s cubic-bezier(.3,1.6,.5,1), filter .3s; }
+.logo-mini:hover { transform: rotateY(360deg) scale(1.25); filter: drop-shadow(0 0 8px #7dff5e); }
+@media (prefers-reduced-motion: reduce) { .l3-ring, .l3-spark, .l3-float, .l3-scan, .l3-halo, .l3-br, .l3-shadow { animation: none; } }

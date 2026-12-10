@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { distro } from "@/config/distribution";
 import { Win } from "./Win";
 import { Terminal } from "./Terminal";
+import { Logo3D } from "./Logo3D";
 import { Counter, Magnetic, Scramble, Typewriter } from "./ui";
 
 const G = "md:grid md:h-full md:grid-cols-12 md:grid-rows-6";
@@ -24,9 +25,10 @@ function Home({ go }: { go: (n: number) => void }) {
   return (
     <div className={`${G} flex flex-col gap-3`}>
       <Win title="~/sector311" i={0} className="md:col-span-7 md:row-span-4">
-        <div className="flex h-full flex-col justify-center gap-4 py-4">
+        <div className="grid h-full items-center gap-4 py-2 lg:grid-cols-[1.1fr_.9fr]">
+          <div className="flex flex-col justify-center gap-4">
           <span className="mono text-xs tracking-[.3em] text-[var(--teal)]">LINUX FROM SCRATCH · v1.0</span>
-          <h1 className="grad glitch text-5xl font-extrabold leading-[.95] tracking-tight sm:text-7xl md:text-8xl" data-t={"SECTOR\n#311"}>
+          <h1 className="grad glitch text-5xl font-extrabold leading-[.95] tracking-tight sm:text-7xl lg:text-6xl xl:text-8xl" data-t={"SECTOR\n#311"}>
             <Scramble auto text={"SECTOR\n#311"} />
           </h1>
           <p className="mono h-6 text-base text-[var(--mauve)]"><Typewriter phrases={PHRASES} /></p>
@@ -34,6 +36,8 @@ function Home({ go }: { go: (n: number) => void }) {
             <Magnetic><button className="btn pri pulse-ring" onClick={() => go(3)}>↓ Get the ISO</button></Magnetic>
             <Magnetic><button className="btn sec" onClick={() => go(1)}>Explore →</button></Magnetic>
           </div>
+          </div>
+          <div className="hidden min-h-0 lg:block"><Logo3D /></div>
         </div>
       </Win>
       <Win title="tty1 — bash" i={1} accent="var(--green)" className="md:col-span-5 md:col-start-8 md:row-span-6 md:row-start-1">

@@ -64,7 +64,8 @@ export default function Page() {
       <Fx />
       <header className="mono fixed inset-x-3 top-3 z-50 flex h-10 items-center justify-between rounded-xl border border-white/10 bg-[#14141f]/80 px-3 text-xs backdrop-blur-xl">
         <div className="flex items-center gap-1">
-          <span className="grad mr-2 font-bold">311</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/icon.png" alt="311" className="logo-mini mr-2 h-6 w-6 rounded-md" data-hot />
           {NAMES.map((n, i) => (
             <button key={n} onClick={() => go(i)} aria-label={`workspace ${i + 1} ${n}`}
               className="relative grid h-7 min-w-7 place-items-center rounded-lg px-2 transition hover:bg-white/10 active:scale-90">
@@ -111,6 +112,7 @@ export default function Page() {
         <motion.div key="intro" className="fixed inset-0 z-[98] grid place-items-center bg-[#0e0e17]"
           exit={{ clipPath: "circle(0% at 50% 50%)" }} initial={{ clipPath: "circle(150% at 50% 50%)" }} transition={{ duration: 0.7, ease: "easeInOut" }}>
           <div className="text-center">
+            <motion.img src="/icon.png" alt="" className="mx-auto mb-5 h-28 w-28 rounded-3xl" initial={{ scale: 0, rotate: -180 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 120, damping: 10 }} style={{ filter: "drop-shadow(0 0 30px #5eff3c)" }} />
             <h1 className="grad mono text-5xl font-extrabold sm:text-7xl"><Scramble auto text="SECTOR #311" /></h1>
             <div className="mx-auto mt-6 h-1 w-64 overflow-hidden rounded bg-white/10">
               <motion.div className="h-full bg-gradient-to-r from-[var(--mauve)] to-[var(--teal)]" initial={{ width: 0 }} animate={{ width: "100%" }} transition={{ duration: 1.6, ease: "easeInOut" }} />
