@@ -10,11 +10,11 @@ export const metadata: Metadata = {
   description: "SECTOR #311: a minimal custom Linux built from scratch. SquashFS + initramfs live ISO, runs in RAM, boots to a TTY.",
   openGraph: { title: "SECTOR #311", description: "A Linux distro built from scratch.", type: "website" },
 };
-export const viewport: Viewport = { themeColor: "#0e0e17" };
+export const viewport: Viewport = { themeColor: "#121316" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${ui.variable} ${mono.variable} fx`}>
+    <html lang="en" className={`${ui.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );
