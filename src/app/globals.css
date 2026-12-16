@@ -42,7 +42,11 @@ h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.05; letter-spacing: -.03e
 .lead { font-size: 18px; color: var(--sub); max-width: 46ch; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 28px 16px; }
 .meta { font-size: 13px; color: var(--sub); }
-.tux { width: 100%; max-width: 380px; height: auto; justify-self: center; }
+.tux { width: 100%; max-width: 420px; height: auto; justify-self: center; border-radius: 50%; box-shadow: 0 0 60px rgb(0 220 255 / .25); }
+.motto { text-align: center; padding: 28px 20px; border-block: 1px solid var(--line); }
+.motto p { font-size: clamp(20px, 3.4vw, 32px); font-weight: 700; letter-spacing: -.01em; }
+.motto b { color: #22e0f5; }
+.motto cite { display: block; margin-top: 10px; font-style: normal; font-size: 13px; color: var(--sub); letter-spacing: .08em; text-transform: uppercase; }
 
 .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; border: 1px solid var(--line); background-color: #23262b; font-weight: 700; font-size: 15px; transition: filter .15s, transform .15s; }
 .btn:hover { filter: brightness(1.15); transform: translateY(-1px); }

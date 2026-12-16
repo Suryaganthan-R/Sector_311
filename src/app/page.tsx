@@ -63,7 +63,16 @@ export default function Page() {
             </div>
             <p className="meta">995 MB · live ISO · UEFI + legacy BIOS</p>
           </div>
-          <Image className="tux" src="/hero.png" alt="Tux, the Linux penguin" width={520} height={631} preload />
+          <Image className="tux" src="/logo.png" alt="SECTOR #311 badge" width={1254} height={1254} preload />
+        </section>
+
+        <section className="wrap">
+          <blockquote className="motto">
+            <p>
+              Linux of the <b>SECE</b>. By the <b>SECE</b>. For the <b>SECE</b>.
+            </p>
+            <cite>Sri Eshwar&rsquo;s Linux Distribution</cite>
+          </blockquote>
         </section>
 
         <section id="about" className="wrap">
@@ -140,7 +149,6 @@ export default function Page() {
         <div className="wrap">
           <p>{distro.name} — Department of CSE (Cybersecurity), Sri Eshwar College of Engineering</p>
           <p>
-            Tux was created by Larry Ewing ·{" "}
             <a href="https://github.com/Suryaganthan-R/Sector_311">Source on GitHub</a>
           </p>
         </div>
